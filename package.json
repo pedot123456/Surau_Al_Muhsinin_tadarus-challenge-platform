@@ -1,0 +1,19 @@
+{
+  "name": "petronas-tadarus-challenge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "node server/index.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "db:migrate": "node server/migrate.mjs",
+    "db:seed": "node server/seed.mjs",
+    "db:reset": "node server/reset.mjs --confirm-dev-reset",
+    "test:backend": "node --test server/tests/*.test.mjs",
+    "test:smoke": "node scripts/stage02-smoke.mjs"
+  },
+  "dependencies": { "lucide-react": "^0.468.0", "react": "^18.3.1", "react-dom": "^18.3.1" },
+  "devDependencies": { "@types/react": "^18.3.12", "@types/react-dom": "^18.3.1", "@vitejs/plugin-react": "^4.3.4", "typescript": "~5.6.2", "vite": "^6.0.5" }
+}

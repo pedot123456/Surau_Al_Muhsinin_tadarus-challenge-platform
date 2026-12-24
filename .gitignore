@@ -1,0 +1,13 @@
+.data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+node_modules/
+dist/
+coverage/
+*.log
+.vite/
+.env
+.env.*
+!.env.*.example
+!.env.example
