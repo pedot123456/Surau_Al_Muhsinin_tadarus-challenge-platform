@@ -5,6 +5,7 @@ import ParticipantPages from './pages/ParticipantPages'
 import AdminPages from './pages/AdminPages'
 import { PublicInfoPage } from './pages/AdminPages'
 import { LeaderboardPages } from './pages/LeaderboardPages'
+import { useMotionEnhancements } from './hooks/useMotionEnhancements'
 import { clearSession, loadRemoteState, resetDemoData } from './lib/storage'
 import './styles/auth.css'
 import './styles/mobile-auth.css'
@@ -12,8 +13,10 @@ import './styles/participant.css'
 import './styles/participant-note.css'
 import './styles/admin.css'
 import './styles/stage05.css'
+import './styles/motion.css'
 
 function App() {
+  useMotionEnhancements()
   const path = window.location.pathname.replace(/\/$/, '') || '/'
   const [ready,setReady]=useState(false),[loadError,setLoadError]=useState(''),[,setRevision]=useState(0)
   useEffect(() => {

@@ -1,4 +1,33 @@
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
+
+export function CountUp({ value, suffix = '', duration = 760 }: { value: number; suffix?: string; duration?: number }) {
+  const [shown, setShown] = useState(value)
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const element = ref.current
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      setShown(value)
+      return
+    }
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      const start = performance.now()
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration)
+        const eased = 1 - Math.pow(1 - progress, 3)
+        setShown(Math.round(value * eased))
+        if (progress < 1) frame = requestAnimationFrame(tick)
+      }
+      setShown(0)
+      frame = requestAnimationFrame(tick)
+      observer.disconnect()
+    }, { threshold: 0.6 })
+    observer.observe(element)
+    return () => { observer.disconnect(); if (frame) cancelAnimationFrame(frame) }
+  }, [value, duration])
+  return <span ref={ref} aria-label={`${value}${suffix}`}>{Math.round(shown)}{suffix}</span>
+}
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'light' | 'outline'; children: ReactNode }
 export function Button({ variant = 'primary', children, className = '', ...props }: ButtonProps) {
@@ -6,11 +35,11 @@ export function Button({ variant = 'primary', children, className = '', ...props
 }
 
 export function SectionHeading({ eyebrow, title, description, light = false }: { eyebrow: string; title: ReactNode; description?: string; light?: boolean }) {
-  return <div className={`section-heading ${light ? 'heading-light' : ''}`}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{description && <p>{description}</p>}</div>
+  return <div className={`section-heading ${light ? 'heading-light' : ''}`} data-reveal><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{description && <p>{description}</p>}</div>
 }
 
 export function Brand({ inverse = false }: { inverse?: boolean }) {
-  return <a className={`brand ${inverse ? 'brand-inverse' : ''}`} href="/" aria-label="Surau Al-Muhsinin home">{inverse ? <><span className="brand-mark" aria-hidden="true">✳</span><span className="brand-copy"><strong>PETRONAS</strong><span>TADARUS CHALLENGE</span></span><span className="brand-note">Independent concept</span></> : <img className="brand-logo" src="/surau-al-muhsinin-logo.png" alt="Surau Al-Muhsinin"/>}</a>
+  return <a className={`brand ${inverse ? 'brand-inverse' : ''}`} href="/" aria-label="Surau Al-Muhsinin home"><img className="brand-logo" src="/surau-al-muhsinin-logo.png" alt="Surau Al-Muhsinin"/></a>
 }
 export function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'success' | 'gold' }) { return <span className={`badge badge-${tone}`}>{children}</span> }
 export function ProgressBar({ value, label }: { value: number; label?: string }) {

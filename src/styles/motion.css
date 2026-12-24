@@ -1,0 +1,136 @@
+:root {
+  --motion-fast: 180ms;
+  --motion-medium: 360ms;
+  --motion-slow: 680ms;
+  --ease-premium: cubic-bezier(.22,.72,.18,1);
+  --glass-light: rgba(255,255,255,.76);
+  --glass-border: rgba(255,255,255,.68);
+  --glass-shadow: 0 18px 48px rgba(17,63,48,.09), inset 0 1px rgba(255,255,255,.7);
+}
+
+html.motion-ready [data-reveal]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+[data-reveal] {
+  transition: opacity var(--motion-slow) var(--ease-premium), transform var(--motion-slow) var(--ease-premium);
+}
+
+html.motion-ready [data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+
+.site-header {
+  background: rgba(249,251,249,.78);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-bottom-color: rgba(255,255,255,.8);
+  box-shadow: 0 5px 24px rgba(24,51,45,.045);
+  transition: background var(--motion-medium), box-shadow var(--motion-medium), border-color var(--motion-medium);
+}
+
+.brand-logo { border-radius: 5px; }
+.site-header nav a, .header-actions a, .header-actions button { transition: color var(--motion-fast), opacity var(--motion-fast); }
+.site-header .header-inner { animation: nav-drop 560ms var(--ease-premium) both; }
+.site-header .brand { animation: brand-arrive 520ms var(--ease-premium) both; }
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes brand-arrive { from { opacity: 0; } to { opacity: 1; } }
+
+.button, button, .feature-card, .business-card, .preview-window, .team-float, .stat-card,
+.participant-stat, .team-hero-card, .admin-panel, .analytics-kpi, .analytics-card, .podium-place,
+.modal-shell, .table-shell, .table-shell tbody tr {
+  transition: transform var(--motion-medium) var(--ease-premium), box-shadow var(--motion-medium) var(--ease-premium),
+    border-color var(--motion-medium), background-color var(--motion-medium), opacity var(--motion-medium);
+}
+
+.button:hover, .feature-card:hover, .business-card:hover, .preview-window:hover, .team-float:hover,
+.stat-card:hover, .participant-stat:hover, .team-hero-card:hover, .analytics-kpi:hover, .analytics-card:hover,
+.podium-place:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(21,75,56,.12);
+}
+
+.button:active { transform: translateY(0) scale(.985); }
+.button svg, .text-link svg, .site-header nav a { transition: transform var(--motion-fast) var(--ease-premium), color var(--motion-fast); }
+.button:hover svg, .text-link:hover svg { transform: translateX(3px); }
+.button:focus-visible, .site-header a:focus-visible, .site-header button:focus-visible,
+.admin-sidebar a:focus-visible, .admin-sidebar button:focus-visible {
+  outline: 3px solid rgba(0,161,156,.52);
+  outline-offset: 3px;
+}
+
+.hero { isolation: isolate; }
+.hero::before, .hero::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
+.hero::before {
+  width: min(68vw, 860px); aspect-ratio: 1; right: -18%; top: -32%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,161,156,.13), rgba(0,107,84,.05) 38%, transparent 69%);
+  transform: translate3d(0, calc(var(--parallax-shift, 0px) * -.7), 0);
+}
+.hero::after {
+  width: 360px; height: 360px; left: -190px; bottom: -190px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(198,161,91,.12), transparent 70%);
+  transform: translate3d(0, calc(var(--parallax-shift, 0px) * .4), 0);
+}
+.hero-grid { transform: translate3d(0, calc(var(--parallax-shift, 0px) * -.35), 0); will-change: transform; }
+.hero-copy > * { animation: hero-rise 720ms var(--ease-premium) both; }
+.hero-copy > :nth-child(2) { animation-delay: 70ms; }
+.hero-copy > :nth-child(3) { animation-delay: 150ms; }
+.hero-copy > :nth-child(4) { animation-delay: 220ms; }
+.hero-copy > :nth-child(5) { animation-delay: 290ms; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.moon { animation: moon-drift 8s ease-in-out infinite; }
+.star { animation: star-glow 4.8s ease-in-out infinite; }
+.star-b { animation-delay: -1.6s; }
+.star-c { animation-delay: -3s; }
+@keyframes moon-drift { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-5px,0); } }
+@keyframes star-glow { 0%,100% { opacity: .62; } 50% { opacity: 1; } }
+
+.feature-card, .business-card {
+  border-color: rgba(255,255,255,.78);
+  box-shadow: 0 10px 28px rgba(17,63,48,.055), inset 0 1px rgba(255,255,255,.8);
+}
+.feature-card:hover, .business-card:hover { border-color: rgba(0,161,156,.24); }
+.feature-grid [data-reveal]:nth-child(2), .business-grid [data-reveal]:nth-child(2) { transition-delay: 60ms; }
+.feature-grid [data-reveal]:nth-child(3), .business-grid [data-reveal]:nth-child(3) { transition-delay: 120ms; }
+.feature-grid [data-reveal]:nth-child(4), .business-grid [data-reveal]:nth-child(4) { transition-delay: 180ms; }
+.preview-canvas { perspective: 1100px; }
+.preview-window { box-shadow: 0 25px 60px rgba(17,63,48,.11), inset 0 1px rgba(255,255,255,.78); }
+.team-float { backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.join-section { isolation: isolate; }
+.join-pattern { opacity: .12; }
+
+.auth-form-wrap, .success-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(248,251,249,.84));
+  border: 1px solid rgba(255,255,255,.86);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+.form-field input:focus, .form-field select:focus { transition: box-shadow var(--motion-fast), border-color var(--motion-fast); }
+.participant-stat, .stat-card, .admin-panel, .analytics-card, .analytics-kpi {
+  background-image: linear-gradient(145deg, rgba(255,255,255,.88), rgba(248,251,249,.68));
+  border-color: rgba(255,255,255,.88);
+  box-shadow: 0 8px 24px rgba(17,63,48,.045), inset 0 1px rgba(255,255,255,.78);
+}
+.ui-progress span, .progress-track i, .team-track i, .lb-progress-cell i span, .analytics-bar-row > i > span,
+.analytics-columns i { transition: width 800ms var(--ease-premium), height 800ms var(--ease-premium); }
+.admin-sidebar { transition: transform var(--motion-medium) var(--ease-premium), background-color var(--motion-medium); }
+.table-shell tbody tr:hover, .admin-table tbody tr:hover { background: rgba(0,161,156,.035); }
+.modal-shell { animation: modal-enter 240ms var(--ease-premium) both; }
+@keyframes modal-enter { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .business-card:hover { transform: translateY(-4px); }
+}
+@media (max-width: 760px) {
+  .hero-grid { will-change: auto; }
+  .feature-card:hover, .business-card:hover, .stat-card:hover, .participant-stat:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .hero::before, .hero::after, .hero-grid { transform: none !important; }
+  html.motion-ready [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
